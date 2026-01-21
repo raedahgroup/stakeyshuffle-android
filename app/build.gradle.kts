@@ -208,6 +208,9 @@ android {
 }
 
 dependencies {
+    // implementation(files("libs/libwallet.aar"))
+    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar", "*.aar"))))
+
     implementation(libs.androidx.activity)
     implementation(libs.androidx.annotation)
     implementation(libs.androidx.core)

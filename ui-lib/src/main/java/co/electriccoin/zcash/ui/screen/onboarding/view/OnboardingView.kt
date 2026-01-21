@@ -29,7 +29,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import cash.z.ecc.sdk.type.ZcashCurrency
 import co.electriccoin.zcash.ui.R
 import co.electriccoin.zcash.ui.design.MINIMAL_WEIGHT
@@ -121,30 +123,36 @@ private fun OnboardingMainContent(
 
         Spacer(Modifier.weight(1f))
 
-        Image(
-            painter = painterResource(id = co.electriccoin.zcash.ui.design.R.drawable.zashi_logo_without_text),
-            colorFilter = ColorFilter.tint(color = ZcashTheme.colors.secondaryColor),
-            contentDescription = stringResource(R.string.zcash_logo_content_description),
-            modifier = imageModifier
-        )
+        // Image(
+        //     painter = painterResource(id = co.electriccoin.zcash.ui.design.R.drawable.zashi_logo_without_text),
+        //     colorFilter = ColorFilter.tint(color = ZcashTheme.colors.secondaryColor),
+        //     contentDescription = stringResource(R.string.zcash_logo_content_description),
+        //     modifier = imageModifier
+        // )
 
         Spacer(modifier = Modifier.height(ZashiDimensions.Spacing.spacingSm))
 
-        Image(
-            modifier = Modifier.width(220.dp),
-            painter = painterResource(id = co.electriccoin.zcash.ui.design.R.drawable.zashi_text_logo),
-            colorFilter = ColorFilter.tint(color = ZcashTheme.colors.secondaryColor),
-            contentDescription = null,
-            contentScale = ContentScale.FillWidth,
+        // Image(
+        //     modifier = Modifier.width(220.dp),
+        //     painter = painterResource(id = co.electriccoin.zcash.ui.design.R.drawable.zashi_text_logo),
+        //     colorFilter = ColorFilter.tint(color = ZcashTheme.colors.secondaryColor),
+        //     contentDescription = null,
+        //     contentScale = ContentScale.FillWidth,
+        // )
+        Text(
+            text = "STAKESHUFFLE",
+            style = ZashiTypography.textXl,
+            textAlign = TextAlign.Center,
+            color = ZashiColors.Text.textSecondary
         )
 
         Spacer(modifier = Modifier.height(ZashiDimensions.Spacing.spacing3xl))
 
         Text(
-            text = stringResource(R.string.onboarding_header, ZcashCurrency.getLocalizedName(LocalContext.current)),
+            text = stringResource(R.string.onboarding_header, "DCR"),
             style = ZashiTypography.textXl,
             textAlign = TextAlign.Center,
-            color = ZashiColors.Text.textSecondary
+            color = ZashiColors.Text.textPrimary,
         )
 
         @Suppress("MagicNumber") // does not make sense to suppress this

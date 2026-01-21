@@ -6,6 +6,7 @@ import cash.z.ecc.android.sdk.WalletInitMode
 import cash.z.ecc.android.sdk.model.BlockHeight
 import cash.z.ecc.android.sdk.model.FastestServersResult
 import cash.z.ecc.android.sdk.model.PersistableWallet
+import libwallet.Libwallet
 import cash.z.ecc.android.sdk.model.SeedPhrase
 import cash.z.ecc.android.sdk.model.ZcashNetwork
 import cash.z.ecc.sdk.ANDROID_STATE_FLOW_TIMEOUT
@@ -26,6 +27,7 @@ import co.electriccoin.zcash.ui.preference.StandardPreferenceKeys
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -46,6 +48,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.withIndex
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 interface WalletRepository {
     val secretState: StateFlow<SecretState>
@@ -169,6 +172,22 @@ class WalletRepositoryImpl(
         persistableWalletProvider.store(persistableWallet)
     }
 
+    private fun createWallet(
+        walletName: String,
+        spendingKey: String,
+        type: Int
+    ) = GlobalScope.launch(Dispatchers.IO) {
+        // val op = this@WalletsFragment.javaClass.name + ": createWallet"
+        try {
+            val wallet = Libwallet.createWallet(walletName, spendingKey, type)
+            // Utils.renameDefaultAccountToLocalLanguage(requireContext(), wallet)
+            withContext(Dispatchers.Main) {
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     override fun createNewWallet() {
         scope.launch {
             persistOnboardingStateInternal(OnboardingState.READY)
@@ -180,6 +199,9 @@ class WalletRepositoryImpl(
                     endpoint = lightWalletEndpointProvider.getDefaultEndpoint(),
                     walletInitMode = WalletInitMode.NewWallet,
                 )
+            val newWallet2 = Libwallet.createWallet(
+
+            )
             persistWalletInternal(newWallet)
             walletRestoringStateProvider.store(WalletRestoringState.INITIATING)
         }

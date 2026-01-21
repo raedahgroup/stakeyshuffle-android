@@ -151,6 +151,10 @@ dependencyResolutionManagement {
         }
         // end wtf maven
         maven("https://jitpack.io")
+
+        // flatDir {
+        //     dirs("app/libs")
+        // }
     }
 
     @Suppress("MaxLineLength")
